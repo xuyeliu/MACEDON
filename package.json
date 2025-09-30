@@ -1,0 +1,80 @@
+{
+  "name": "code-optimization",
+  "displayName": "Code Optimization",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:codeOptimization.start"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.openCodeOptimization",
+        "title": "Open Code Optimization Panel"
+      }
+    ],
+    "webview": {
+      "retainContextWhenHidden": true,
+      "localResourceRoots": [
+        "${webviewResourceRoot}"
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "build": "webpack --mode production",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/marked": "^6.0.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^7.11.0",
+    "@typescript-eslint/parser": "^7.11.0",
+    "@vscode/test-cli": "^0.0.9",
+    "@vscode/test-electron": "^2.4.0",
+    "eslint": "^8.57.0",
+    "less": "^4.2.0",
+    "less-loader": "^12.2.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.5.3",
+    "webpack": "^5.92.1",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.3.7",
+    "@types/vscode-webview": "^1.57.5",
+    "antd": "^5.19.2",
+    "css-loader": "^7.1.2",
+    "form-data": "^4.0.0",
+    "framer-motion": "^11.3.28",
+    "marked": "^16.3.0",
+    "node-fetch": "^3.3.2",
+    "openai": "^5.23.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-syntax-highlighter": "^15.5.0",
+    "style-loader": "^4.0.0",
+    "styled-components": "^6.1.13",
+    "ts-node": "^10.9.2",
+    "tsc": "^2.0.4"
+  }
+}
